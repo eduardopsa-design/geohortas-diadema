@@ -3,248 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GeoHortas Diadema</title>
-
+  <title>Hortas Comunitárias de Diadema</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
   <style>
     :root {
-      --green: #16803c;
-      --green-dark: #0f5f2d;
-      --green-soft: #e9f6ee;
-      --bg: #f5f8f6;
-      --text: #1f2933;
-      --muted: #64748b;
-      --card: #ffffff;
-      --border: #dbe7df;
-      --shadow: 0 10px 30px rgba(0,0,0,.10);
+      --green: #14743a; --green-dark: #0b4f29; --green-soft: #e9f7ef;
+      --bg: #f4f7f5; --text: #1f2933; --muted: #64748b;
+      --card: #ffffff; --border: #dbe7df; --yellow: #f7c948;
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: white;
-      padding: 28px 16px 42px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 31px;
-      line-height: 1.1;
-    }
-
-    header p {
-      margin: 0;
-      font-size: 16px;
-      opacity: .95;
-    }
-
-    main {
-      max-width: 980px;
-      margin: -26px auto 40px;
-      padding: 0 14px;
-    }
-
-    .panel {
-      background: var(--card);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 16px;
-      overflow: hidden;
-    }
-
-    .actions {
-      display: grid;
-      gap: 10px;
-      grid-template-columns: 1fr;
-      margin-bottom: 12px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 14px;
-      padding: 15px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .primary {
-      background: var(--green);
-      color: white;
-    }
-
-    .primary:hover {
-      background: var(--green-dark);
-    }
-
-    .ghost {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border: 1px solid var(--border);
-    }
-
-    .search {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 16px;
-      margin: 0 0 12px;
-    }
-
-    .status {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 8px 2px 14px;
-      line-height: 1.4;
-    }
-
-    #map {
-      width: 100%;
-      height: 430px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      margin: 10px 0 16px;
-      background: #e5e7eb;
-    }
-
-    .section-title {
-      margin: 16px 2px 8px;
-      font-size: 18px;
-      color: var(--green-dark);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      color: var(--green-dark);
-    }
-
-    .meta {
-      margin: 5px 0;
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.35;
-    }
-
-    .distance {
-      display: inline-block;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .route {
-      display: inline-block;
-      margin-top: 10px;
-      text-decoration: none;
-      background: var(--green);
-      color: white;
-      padding: 10px 13px;
-      border-radius: 12px;
-      font-weight: 700;
-    }
-
-    .route:hover {
-      background: var(--green-dark);
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 16px;
-    }
-
-    .popup-title {
-      font-weight: 700;
-      color: var(--green-dark);
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .popup-link {
-      display: inline-block;
-      margin-top: 8px;
-      color: white !important;
-      background: var(--green);
-      text-decoration: none;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-
-    @media (min-width: 720px) {
-      .actions {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .cards {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      header h1 {
-        font-size: 40px;
-      }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
+    .hero { background: linear-gradient(135deg, var(--green), var(--green-dark)); color: white; padding: 30px 16px 48px; text-align: center; }
+    .badge { display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: white; padding: 7px 12px; border-radius: 999px; font-size: 13px; margin-bottom: 14px; }
+    .hero h1 { margin: 0; font-size: 31px; line-height: 1.08; letter-spacing: -.5px; }
+    .hero p { margin: 10px auto 0; max-width: 620px; font-size: 16px; line-height: 1.45; opacity: .95; }
+    main { max-width: 1060px; margin: -30px auto 40px; padding: 0 14px; }
+    .app { background: var(--card); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 12px 36px rgba(0,0,0,.13); padding: 16px; }
+    .actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    button { border: 0; border-radius: 15px; padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .primary { background: var(--green); color: white; box-shadow: 0 6px 18px rgba(20,116,58,.25); }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--border); }
+    .search { width: 100%; border: 1px solid var(--border); border-radius: 15px; padding: 14px 15px; font-size: 16px; margin-bottom: 10px; outline: none; background: #fff; }
+    .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(20,116,58,.12); }
+    .status { font-size: 14px; color: var(--muted); line-height: 1.4; margin: 8px 2px 14px; }
+    #map { width: 100%; height: 430px; border-radius: 19px; border: 1px solid var(--border); background: #e5e7eb; margin-bottom: 16px; overflow: hidden; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 2px 10px; color: var(--green-dark); font-size: 18px; }
+    .count { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .card { background: white; border: 1px solid var(--border); border-radius: 17px; padding: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+    .card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+    .card h2 { margin: 0 0 8px; color: var(--green-dark); font-size: 19px; line-height: 1.25; }
+    .meta { margin: 5px 0; font-size: 15px; line-height: 1.35; }
+    .distance { display: inline-block; background: #fff8db; color: #7a4d00; border: 1px solid #ffe08a; border-radius: 999px; padding: 6px 10px; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+    .route { display: inline-block; text-decoration: none; background: var(--green); color: white; border-radius: 13px; padding: 10px 13px; margin-top: 10px; font-weight: 800; }
+    .route:hover { background: var(--green-dark); }
+    .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; line-height: 1.5; }
+    .popup-title { color: var(--green-dark); font-weight: 800; font-size: 16px; margin-bottom: 6px; }
+    .popup-line { margin: 3px 0; }
+    .popup-link { display: inline-block; margin-top: 8px; color: white !important; background: var(--green); text-decoration: none; padding: 8px 10px; border-radius: 10px; font-weight: 800; }
+    @media (min-width: 760px) {
+      .hero h1 { font-size: 42px; }
+      .actions { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      #map { height: 500px; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>🌱 GeoHortas Diadema</h1>
-    <p>Encontre hortas comunitárias em Diadema.</p>
+  <header class="hero">
+    <div class="badge">Prefeitura de Diadema • Segurança Alimentar e Nutricional</div>
+    <h1>🌱 Hortas Comunitárias de Diadema</h1>
+    <p>Encontre a horta comunitária mais próxima de você, pesquise por bairro ou explore todas as hortas cadastradas no mapa.</p>
   </header>
 
   <main>
-    <section class="panel">
+    <section class="app">
       <div class="actions">
         <button class="primary" onclick="findNearest()">📍 Encontrar horta mais próxima</button>
-        <button class="ghost" onclick="showAllGardens()">🗺️ Ver todas as hortas</button>
+        <button class="secondary" onclick="showAllGardens()">🗺️ Ver todas as hortas</button>
       </div>
-
-      <input class="search" id="search" type="search" placeholder="🔍 Pesquisar por nome, bairro ou endereço..." oninput="searchGardens()">
-
-      <div id="status" class="status">Carregando hortas...</div>
-
+      <input id="search" class="search" type="search" placeholder="🔍 Pesquisar por nome, bairro ou endereço..." oninput="searchGardens()">
+      <div id="status" class="status">Carregando dados das hortas...</div>
       <div id="map"></div>
-
-      <h3 class="section-title" id="listTitle">Hortas cadastradas</h3>
+      <h3 class="section-title"><span id="listTitle">Hortas cadastradas</span><span id="count" class="count"></span></h3>
       <div id="results" class="cards"></div>
     </section>
-
-    <p class="footer">Dados atualizados pela base publicada no Google Planilhas.</p>
+    <p class="footer">Prefeitura de Diadema<br>Secretaria de Segurança Alimentar e Nutricional</p>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsQveRvrbBLed6sJb5kkCmxsEPLoFeGlmKO9zdFUMhaJTfi97wptFSJf-Z9pDuZOmI1BWuwyaryKcM/pub?gid=0&single=true&output=csv";
     let gardens = [];
@@ -253,44 +81,23 @@
     let userMarker = null;
 
     function normalizeText(value) {
-      return String(value || "")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase().trim();
+      return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
     function parseCSV(text) {
       const rows = [];
       let row = [], field = "", inQuotes = false;
-
       for (let i = 0; i < text.length; i++) {
         const char = text[i], next = text[i + 1];
-
-        if (char === '"' && inQuotes && next === '"') {
-          field += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = !inQuotes;
-        } else if (char === "," && !inQuotes) {
-          row.push(field);
-          field = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
-          if (field || row.length) {
-            row.push(field);
-            rows.push(row);
-            row = [];
-            field = "";
-          }
+        if (char === '"' && inQuotes && next === '"') { field += '"'; i++; }
+        else if (char === '"') { inQuotes = !inQuotes; }
+        else if (char === "," && !inQuotes) { row.push(field); field = ""; }
+        else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (field || row.length) { row.push(field); rows.push(row); row = []; field = ""; }
           if (char === "\r" && next === "\n") i++;
-        } else {
-          field += char;
-        }
+        } else { field += char; }
       }
-
-      if (field || row.length) {
-        row.push(field);
-        rows.push(row);
-      }
-
+      if (field || row.length) { row.push(field); rows.push(row); }
       return rows;
     }
 
@@ -304,14 +111,11 @@
     }
 
     function parseCoordinate(value) {
-      if (value === undefined || value === null) return NaN;
-      return Number(String(value).trim().replace(",", "."));
+      return Number(String(value || "").trim().replace(",", "."));
     }
 
     function mapsDestination(garden) {
-      if (Number.isFinite(garden.lat) && Number.isFinite(garden.lng)) {
-        return `${garden.lat},${garden.lng}`;
-      }
+      if (Number.isFinite(garden.lat) && Number.isFinite(garden.lng)) return `${garden.lat},${garden.lng}`;
       return encodeURIComponent(`${garden.address} ${garden.neighborhood} Diadema SP`);
     }
 
@@ -323,11 +127,7 @@
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(lat1 * Math.PI / 180) *
-        Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) ** 2;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
@@ -337,61 +137,69 @@
     }
 
     function initMap() {
-      map = L.map("map").setView([-23.686, -46.623], 12);
-
+      map = L.map("map", { zoomControl: true }).setView([-23.686, -46.623], 12);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap"
       }).addTo(map);
-
       markersGroup = L.layerGroup().addTo(map);
     }
 
-    function markerIcon() {
+    function gardenIcon(isNearest = false) {
+      const size = isNearest ? 36 : 31;
+      const bg = isNearest ? "#f7c948" : "#14743a";
+      const color = isNearest ? "#1f2933" : "white";
       return L.divIcon({
-        html: '<div style="background:#16803c;color:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:16px;">🌱</div>',
+        html: `<div style="background:${bg};color:${color};border-radius:50%;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;border:3px solid white;box-shadow:0 3px 10px rgba(0,0,0,.28);font-size:17px;">🌱</div>`,
         className: "",
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2]
       });
     }
 
-    function addMarkers(list) {
+    function userIcon() {
+      return L.divIcon({
+        html: '<div style="background:#2563eb;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:3px solid white;box-shadow:0 3px 10px rgba(0,0,0,.28);font-size:16px;">📍</div>',
+        className: "",
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+    }
+
+    function popupHtml(garden) {
+      return `
+        <div class="popup-title">🌱 ${garden.name}</div>
+        <div class="popup-line">📍 ${garden.address || "Endereço não informado"}</div>
+        <div class="popup-line">🏘 ${garden.neighborhood || "Bairro não informado"}</div>
+        <div class="popup-line">🌿 ${garden.type || "Tipo não informado"}</div>
+        <div class="popup-line">✅ ${garden.status || "Status não informado"}</div>
+        <a class="popup-link" href="${routeLink(garden)}" target="_blank" rel="noopener">🧭 Como chegar</a>
+      `;
+    }
+
+    function addMarkers(list, nearestNames = []) {
       markersGroup.clearLayers();
-
       const bounds = [];
-
       list.forEach(garden => {
         if (!Number.isFinite(garden.lat) || !Number.isFinite(garden.lng)) return;
-
-        const marker = L.marker([garden.lat, garden.lng], { icon: markerIcon() });
-        marker.bindPopup(`
-          <div class="popup-title">🌱 ${garden.name}</div>
-          <div>📍 ${garden.address || "Endereço não informado"}</div>
-          <div>🏘 ${garden.neighborhood || "Bairro não informado"}</div>
-          <div>🌿 ${garden.type || "Tipo não informado"}</div>
-          <div>✅ ${garden.status || "Status não informado"}</div>
-          <a class="popup-link" href="${routeLink(garden)}" target="_blank" rel="noopener">🧭 Como chegar</a>
-        `);
+        const marker = L.marker([garden.lat, garden.lng], {
+          icon: gardenIcon(nearestNames.includes(garden.name))
+        }).bindPopup(popupHtml(garden));
         marker.addTo(markersGroup);
         bounds.push([garden.lat, garden.lng]);
       });
-
-      if (bounds.length) {
-        map.fitBounds(bounds, { padding: [28, 28] });
-      }
+      if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
     }
 
     function renderCards(list, showDistance = false) {
+      document.getElementById("count").textContent = `${list.length} resultado(s)`;
       const results = document.getElementById("results");
-
       if (!list.length) {
         results.innerHTML = '<div class="card">Nenhuma horta encontrada.</div>';
         return;
       }
-
       results.innerHTML = list.map(g => `
-        <div class="card">
+        <article class="card">
           <h2>🌱 ${g.name}</h2>
           ${showDistance ? `<div class="distance">📏 ${formatDistance(g.distanceKm)}</div>` : ""}
           <p class="meta">📍 <strong>Endereço:</strong> ${g.address || "Não informado"}</p>
@@ -399,17 +207,15 @@
           <p class="meta">🌿 <strong>Tipo:</strong> ${g.type || "Não informado"}</p>
           <p class="meta">✅ <strong>Status:</strong> ${g.status || "Não informado"}</p>
           <a class="route" href="${routeLink(g)}" target="_blank" rel="noopener">🧭 Como chegar</a>
-        </div>
+        </article>
       `).join("");
     }
 
     async function loadGardens() {
       const status = document.getElementById("status");
-
       try {
         const response = await fetch(CSV_URL + "&cache=" + Date.now());
         if (!response.ok) throw new Error("Não foi possível carregar a planilha.");
-
         const text = await response.text();
         const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
         const headers = rows.shift();
@@ -434,7 +240,6 @@
 
         status.textContent = `${gardens.length} hortas carregadas.`;
         showAllGardens();
-
       } catch (error) {
         status.textContent = "Erro ao carregar a planilha. Confira se ela está publicada em CSV.";
         document.getElementById("results").innerHTML = `<div class="card">${error.message}</div>`;
@@ -451,16 +256,8 @@
 
     function findNearest() {
       const status = document.getElementById("status");
-
-      if (!gardens.length) {
-        status.textContent = "As hortas ainda não foram carregadas.";
-        return;
-      }
-
-      if (!navigator.geolocation) {
-        status.textContent = "Seu navegador não permite usar localização.";
-        return;
-      }
+      if (!gardens.length) { status.textContent = "As hortas ainda não foram carregadas."; return; }
+      if (!navigator.geolocation) { status.textContent = "Seu navegador não permite usar localização."; return; }
 
       status.textContent = "Buscando sua localização...";
 
@@ -469,36 +266,21 @@
         const userLng = position.coords.longitude;
 
         if (userMarker) map.removeLayer(userMarker);
-
-        userMarker = L.marker([userLat, userLng], {
-          icon: L.divIcon({
-            html: '<div style="background:#2563eb;color:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:16px;">📍</div>',
-            className: "",
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
-          })
-        }).addTo(map).bindPopup("Você está aqui").openPopup();
+        userMarker = L.marker([userLat, userLng], { icon: userIcon() }).addTo(map).bindPopup("Você está aqui").openPopup();
 
         const nearest = gardens
-          .map(g => ({
-            ...g,
-            distanceKm: haversineKm(userLat, userLng, g.lat, g.lng)
-          }))
+          .map(g => ({ ...g, distanceKm: haversineKm(userLat, userLng, g.lat, g.lng) }))
           .sort((a, b) => a.distanceKm - b.distanceKm)
           .slice(0, 3);
 
-        markersGroup.clearLayers();
-        addMarkers(nearest);
-
-        const bounds = [[userLat, userLng], ...nearest.map(g => [g.lat, g.lng])];
-        map.fitBounds(bounds, { padding: [28, 28] });
+        addMarkers(nearest, nearest.map(g => g.name));
+        map.fitBounds([[userLat, userLng], ...nearest.map(g => [g.lat, g.lng])], { padding: [40, 40] });
 
         document.getElementById("listTitle").textContent = "Hortas mais próximas";
-        status.textContent = "Estas são as 3 hortas mais próximas de você:";
+        status.textContent = "Estas são as 3 hortas mais próximas da sua localização:";
         renderCards(nearest, true);
-
       }, () => {
-        status.textContent = "Não foi possível acessar sua localização. Verifique a permissão do navegador.";
+        status.textContent = "Não foi possível acessar sua localização. Verifique se a permissão de localização está ativada no navegador.";
       }, {
         enableHighAccuracy: true,
         timeout: 10000,
@@ -508,11 +290,7 @@
 
     function searchGardens() {
       const term = normalizeText(document.getElementById("search").value);
-
-      if (!term) {
-        showAllGardens();
-        return;
-      }
+      if (!term) { showAllGardens(); return; }
 
       const filtered = gardens.filter(g =>
         normalizeText(g.name).includes(term) ||

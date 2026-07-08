@@ -4,330 +4,530 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoHortas Diadema</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
   <style>
     :root {
-      --green: #1f7a3f;
-      --green-dark: #12552b;
-      --light: #f4f8f5;
+      --green: #16803c;
+      --green-dark: #0f5f2d;
+      --green-soft: #e9f6ee;
+      --bg: #f5f8f6;
       --text: #1f2933;
-      --muted: #5f6b76;
+      --muted: #64748b;
       --card: #ffffff;
-      --border: #dde7df;
+      --border: #dbe7df;
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--light);
+      background: var(--bg);
       color: var(--text);
     }
+
     header {
       background: linear-gradient(135deg, var(--green), var(--green-dark));
       color: white;
-      padding: 28px 18px;
+      padding: 28px 16px 42px;
       text-align: center;
     }
+
     header h1 {
       margin: 0 0 8px;
-      font-size: 30px;
+      font-size: 31px;
       line-height: 1.1;
     }
+
     header p {
       margin: 0;
       font-size: 16px;
       opacity: .95;
     }
+
     main {
-      max-width: 760px;
-      margin: -18px auto 40px;
+      max-width: 980px;
+      margin: -26px auto 40px;
       padding: 0 14px;
     }
+
     .panel {
       background: var(--card);
-      border-radius: 18px;
-      box-shadow: 0 8px 28px rgba(0,0,0,.10);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      padding: 18px;
-    }
-    .primary {
-      width: 100%;
-      border: 0;
-      background: var(--green);
-      color: white;
-      font-weight: 700;
-      font-size: 18px;
       padding: 16px;
-      border-radius: 14px;
-      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
       margin-bottom: 12px;
     }
-    .primary:hover { background: var(--green-dark); }
-    .secondary {
-      display: inline-block;
-      text-decoration: none;
-      border: 1px solid var(--green);
-      color: var(--green);
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 15px;
       font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 12px;
-      margin-top: 8px;
+      font-size: 16px;
+      cursor: pointer;
     }
-    .hint {
+
+    .primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .primary:hover {
+      background: var(--green-dark);
+    }
+
+    .ghost {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--border);
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+
+    .status {
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.45;
-      margin: 8px 2px 0;
+      margin: 8px 2px 14px;
+      line-height: 1.4;
     }
-    .status {
-      margin: 14px 2px;
-      color: var(--muted);
-      font-size: 15px;
+
+    #map {
+      width: 100%;
+      height: 430px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      margin: 10px 0 16px;
+      background: #e5e7eb;
     }
+
+    .section-title {
+      margin: 16px 2px 8px;
+      font-size: 18px;
+      color: var(--green-dark);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
     .card {
       background: white;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px;
-      margin: 12px 0;
+      padding: 14px;
     }
+
     .card h2 {
       margin: 0 0 8px;
-      font-size: 20px;
+      font-size: 19px;
       color: var(--green-dark);
     }
+
     .meta {
       margin: 5px 0;
       color: var(--text);
       font-size: 15px;
       line-height: 1.35;
     }
+
     .distance {
-      font-size: 18px;
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 6px 10px;
       font-weight: 700;
-      margin: 10px 0 2px;
+      margin-bottom: 8px;
     }
-    .small {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 18px;
-      text-align: center;
-    }
-    input {
-      width: 100%;
-      margin-top: 12px;
-      border: 1px solid var(--border);
+
+    .route {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background: var(--green);
+      color: white;
+      padding: 10px 13px;
       border-radius: 12px;
-      padding: 13px;
+      font-weight: 700;
+    }
+
+    .route:hover {
+      background: var(--green-dark);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .popup-title {
+      font-weight: 700;
+      color: var(--green-dark);
       font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .popup-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: white !important;
+      background: var(--green);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 720px) {
+      .actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      header h1 {
+        font-size: 40px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <h1>🌱 GeoHortas Diadema</h1>
-    <p>Encontre a horta comunitária mais próxima de você.</p>
+    <p>Encontre hortas comunitárias em Diadema.</p>
   </header>
 
   <main>
     <section class="panel">
-      <button class="primary" onclick="findNearest()">📍 Encontrar horta mais próxima</button>
-      <p class="hint">Ao clicar, permita o uso da sua localização. O sistema mostrará as hortas mais próximas e o botão para abrir a rota no Google Maps.</p>
+      <div class="actions">
+        <button class="primary" onclick="findNearest()">📍 Encontrar horta mais próxima</button>
+        <button class="ghost" onclick="showAllGardens()">🗺️ Ver todas as hortas</button>
+      </div>
 
-      <input id="search" type="search" placeholder="Buscar por nome ou bairro..." oninput="searchGardens()">
+      <input class="search" id="search" type="search" placeholder="🔍 Pesquisar por nome, bairro ou endereço..." oninput="searchGardens()">
 
       <div id="status" class="status">Carregando hortas...</div>
-      <div id="results"></div>
+
+      <div id="map"></div>
+
+      <h3 class="section-title" id="listTitle">Hortas cadastradas</h3>
+      <div id="results" class="cards"></div>
     </section>
 
-    <p class="small">Dados carregados da base publicada no Google Planilhas.</p>
+    <p class="footer">Dados atualizados pela base publicada no Google Planilhas.</p>
   </main>
 
-<script>
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsQveRvrbBLed6sJb5kkCmxsEPLoFeGlmKO9zdFUMhaJTfi97wptFSJf-Z9pDuZOmI1BWuwyaryKcM/pub?gid=0&single=true&output=csv";
-let gardens = [];
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-function normalizeText(value) {
-  return String(value || "")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().trim();
-}
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsQveRvrbBLed6sJb5kkCmxsEPLoFeGlmKO9zdFUMhaJTfi97wptFSJf-Z9pDuZOmI1BWuwyaryKcM/pub?gid=0&single=true&output=csv";
+    let gardens = [];
+    let map;
+    let markersGroup;
+    let userMarker = null;
 
-function parseCSV(text) {
-  const rows = [];
-  let row = [], field = "", inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i], next = text[i + 1];
-    if (char === '"' && inQuotes && next === '"') {
-      field += '"'; i++;
-    } else if (char === '"') {
-      inQuotes = !inQuotes;
-    } else if (char === "," && !inQuotes) {
-      row.push(field); field = "";
-    } else if ((char === "\n" || char === "\r") && !inQuotes) {
-      if (field || row.length) {
-        row.push(field); rows.push(row); row = []; field = "";
-      }
-      if (char === "\r" && next === "\n") i++;
-    } else {
-      field += char;
+    function normalizeText(value) {
+      return String(value || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().trim();
     }
-  }
-  if (field || row.length) {
-    row.push(field); rows.push(row);
-  }
-  return rows;
-}
 
-function findColumn(headers, options) {
-  const normalized = headers.map(normalizeText);
-  for (const option of options) {
-    const index = normalized.findIndex(h => h.includes(option));
-    if (index >= 0) return index;
-  }
-  return -1;
-}
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
 
-function parseCoordinate(value) {
-  if (value === undefined || value === null) return NaN;
-  return Number(String(value).trim().replace(",", "."));
-}
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i], next = text[i + 1];
 
-function mapsDestination(garden) {
-  if (Number.isFinite(garden.lat) && Number.isFinite(garden.lng)) {
-    return `${garden.lat},${garden.lng}`;
-  }
-  return encodeURIComponent(`${garden.address} ${garden.neighborhood} Diadema SP`);
-}
+        if (char === '"' && inQuotes && next === '"') {
+          field += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (field || row.length) {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          }
+          if (char === "\r" && next === "\n") i++;
+        } else {
+          field += char;
+        }
+      }
 
-function routeLink(garden) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${mapsDestination(garden)}`;
-}
+      if (field || row.length) {
+        row.push(field);
+        rows.push(row);
+      }
 
-function haversineKm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1 * Math.PI / 180) *
-    Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLon / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+      return rows;
+    }
 
-function formatDistance(km) {
-  if (km < 1) return `${Math.round(km * 1000)} metros`;
-  return `${km.toFixed(1).replace(".", ",")} km`;
-}
+    function findColumn(headers, options) {
+      const normalized = headers.map(normalizeText);
+      for (const option of options) {
+        const index = normalized.findIndex(h => h.includes(option));
+        if (index >= 0) return index;
+      }
+      return -1;
+    }
 
-function render(list, showDistance = false) {
-  const results = document.getElementById("results");
-  if (!list.length) {
-    results.innerHTML = '<div class="card">Nenhuma horta encontrada.</div>';
-    return;
-  }
+    function parseCoordinate(value) {
+      if (value === undefined || value === null) return NaN;
+      return Number(String(value).trim().replace(",", "."));
+    }
 
-  results.innerHTML = list.map(g => `
-    <div class="card">
-      <h2>🌱 ${g.name}</h2>
-      ${showDistance ? `<div class="distance">📏 ${formatDistance(g.distanceKm)}</div>` : ""}
-      <p class="meta">📍 <strong>Endereço:</strong> ${g.address || "Não informado"}</p>
-      <p class="meta">🏘 <strong>Bairro:</strong> ${g.neighborhood || "Não informado"}</p>
-      <p class="meta">🌿 <strong>Tipo:</strong> ${g.type || "Não informado"}</p>
-      <p class="meta">✅ <strong>Status:</strong> ${g.status || "Não informado"}</p>
-      <a class="secondary" href="${routeLink(g)}" target="_blank" rel="noopener">🧭 Como chegar</a>
-    </div>
-  `).join("");
-}
+    function mapsDestination(garden) {
+      if (Number.isFinite(garden.lat) && Number.isFinite(garden.lng)) {
+        return `${garden.lat},${garden.lng}`;
+      }
+      return encodeURIComponent(`${garden.address} ${garden.neighborhood} Diadema SP`);
+    }
 
-async function loadGardens() {
-  const status = document.getElementById("status");
-  try {
-    const response = await fetch(CSV_URL);
-    if (!response.ok) throw new Error("Não foi possível carregar a planilha.");
-    const text = await response.text();
-    const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
-    const headers = rows.shift();
+    function routeLink(garden) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${mapsDestination(garden)}`;
+    }
 
-    const nameCol = findColumn(headers, ["nome da horta", "nome"]);
-    const addressCol = findColumn(headers, ["endereco completo", "endereco", "endereço"]);
-    const neighborhoodCol = findColumn(headers, ["bairro"]);
-    const typeCol = findColumn(headers, ["tipo"]);
-    const statusCol = findColumn(headers, ["status"]);
-    const latCol = findColumn(headers, ["latitude"]);
-    const lngCol = findColumn(headers, ["longitude"]);
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
 
-    gardens = rows.map(row => ({
-      name: row[nameCol] || "Horta sem nome",
-      address: row[addressCol] || "",
-      neighborhood: row[neighborhoodCol] || "",
-      type: row[typeCol] || "",
-      status: row[statusCol] || "",
-      lat: parseCoordinate(row[latCol]),
-      lng: parseCoordinate(row[lngCol])
-    })).filter(g => Number.isFinite(g.lat) && Number.isFinite(g.lng));
+    function formatDistance(km) {
+      if (km < 1) return `${Math.round(km * 1000)} metros`;
+      return `${km.toFixed(1).replace(".", ",")} km`;
+    }
 
-    status.textContent = `${gardens.length} hortas carregadas.`;
-    render(gardens.slice(0, 10));
-  } catch (error) {
-    status.textContent = "Erro ao carregar a planilha. Confira se ela está publicada em CSV.";
-    document.getElementById("results").innerHTML = `<div class="card">${error.message}</div>`;
-  }
-}
+    function initMap() {
+      map = L.map("map").setView([-23.686, -46.623], 12);
 
-function findNearest() {
-  const status = document.getElementById("status");
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
 
-  if (!gardens.length) {
-    status.textContent = "As hortas ainda não foram carregadas.";
-    return;
-  }
+      markersGroup = L.layerGroup().addTo(map);
+    }
 
-  if (!navigator.geolocation) {
-    status.textContent = "Seu navegador não permite usar localização.";
-    return;
-  }
+    function markerIcon() {
+      return L.divIcon({
+        html: '<div style="background:#16803c;color:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:16px;">🌱</div>',
+        className: "",
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+      });
+    }
 
-  status.textContent = "Buscando sua localização...";
+    function addMarkers(list) {
+      markersGroup.clearLayers();
 
-  navigator.geolocation.getCurrentPosition(position => {
-    const userLat = position.coords.latitude;
-    const userLng = position.coords.longitude;
+      const bounds = [];
 
-    const nearest = gardens
-      .map(g => ({
-        ...g,
-        distanceKm: haversineKm(userLat, userLng, g.lat, g.lng)
-      }))
-      .sort((a, b) => a.distanceKm - b.distanceKm)
-      .slice(0, 3);
+      list.forEach(garden => {
+        if (!Number.isFinite(garden.lat) || !Number.isFinite(garden.lng)) return;
 
-    status.textContent = "Estas são as hortas mais próximas de você:";
-    render(nearest, true);
-  }, () => {
-    status.textContent = "Não foi possível acessar sua localização. Verifique a permissão do navegador.";
-  }, {
-    enableHighAccuracy: true,
-    timeout: 10000,
-    maximumAge: 60000
-  });
-}
+        const marker = L.marker([garden.lat, garden.lng], { icon: markerIcon() });
+        marker.bindPopup(`
+          <div class="popup-title">🌱 ${garden.name}</div>
+          <div>📍 ${garden.address || "Endereço não informado"}</div>
+          <div>🏘 ${garden.neighborhood || "Bairro não informado"}</div>
+          <div>🌿 ${garden.type || "Tipo não informado"}</div>
+          <div>✅ ${garden.status || "Status não informado"}</div>
+          <a class="popup-link" href="${routeLink(garden)}" target="_blank" rel="noopener">🧭 Como chegar</a>
+        `);
+        marker.addTo(markersGroup);
+        bounds.push([garden.lat, garden.lng]);
+      });
 
-function searchGardens() {
-  const term = normalizeText(document.getElementById("search").value);
-  if (!term) {
-    render(gardens.slice(0, 10));
-    return;
-  }
-  const filtered = gardens.filter(g =>
-    normalizeText(g.name).includes(term) ||
-    normalizeText(g.neighborhood).includes(term) ||
-    normalizeText(g.address).includes(term)
-  );
-  render(filtered);
-}
+      if (bounds.length) {
+        map.fitBounds(bounds, { padding: [28, 28] });
+      }
+    }
 
-loadGardens();
-</script>
+    function renderCards(list, showDistance = false) {
+      const results = document.getElementById("results");
+
+      if (!list.length) {
+        results.innerHTML = '<div class="card">Nenhuma horta encontrada.</div>';
+        return;
+      }
+
+      results.innerHTML = list.map(g => `
+        <div class="card">
+          <h2>🌱 ${g.name}</h2>
+          ${showDistance ? `<div class="distance">📏 ${formatDistance(g.distanceKm)}</div>` : ""}
+          <p class="meta">📍 <strong>Endereço:</strong> ${g.address || "Não informado"}</p>
+          <p class="meta">🏘 <strong>Bairro:</strong> ${g.neighborhood || "Não informado"}</p>
+          <p class="meta">🌿 <strong>Tipo:</strong> ${g.type || "Não informado"}</p>
+          <p class="meta">✅ <strong>Status:</strong> ${g.status || "Não informado"}</p>
+          <a class="route" href="${routeLink(g)}" target="_blank" rel="noopener">🧭 Como chegar</a>
+        </div>
+      `).join("");
+    }
+
+    async function loadGardens() {
+      const status = document.getElementById("status");
+
+      try {
+        const response = await fetch(CSV_URL + "&cache=" + Date.now());
+        if (!response.ok) throw new Error("Não foi possível carregar a planilha.");
+
+        const text = await response.text();
+        const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
+        const headers = rows.shift();
+
+        const nameCol = findColumn(headers, ["nome da horta", "nome"]);
+        const addressCol = findColumn(headers, ["endereco completo", "endereco", "endereço"]);
+        const neighborhoodCol = findColumn(headers, ["bairro"]);
+        const typeCol = findColumn(headers, ["tipo"]);
+        const statusCol = findColumn(headers, ["status"]);
+        const latCol = findColumn(headers, ["latitude"]);
+        const lngCol = findColumn(headers, ["longitude"]);
+
+        gardens = rows.map(row => ({
+          name: row[nameCol] || "Horta sem nome",
+          address: row[addressCol] || "",
+          neighborhood: row[neighborhoodCol] || "",
+          type: row[typeCol] || "",
+          status: row[statusCol] || "",
+          lat: parseCoordinate(row[latCol]),
+          lng: parseCoordinate(row[lngCol])
+        })).filter(g => Number.isFinite(g.lat) && Number.isFinite(g.lng));
+
+        status.textContent = `${gardens.length} hortas carregadas.`;
+        showAllGardens();
+
+      } catch (error) {
+        status.textContent = "Erro ao carregar a planilha. Confira se ela está publicada em CSV.";
+        document.getElementById("results").innerHTML = `<div class="card">${error.message}</div>`;
+      }
+    }
+
+    function showAllGardens() {
+      document.getElementById("search").value = "";
+      document.getElementById("listTitle").textContent = "Todas as hortas cadastradas";
+      document.getElementById("status").textContent = `${gardens.length} hortas carregadas.`;
+      addMarkers(gardens);
+      renderCards(gardens);
+    }
+
+    function findNearest() {
+      const status = document.getElementById("status");
+
+      if (!gardens.length) {
+        status.textContent = "As hortas ainda não foram carregadas.";
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        status.textContent = "Seu navegador não permite usar localização.";
+        return;
+      }
+
+      status.textContent = "Buscando sua localização...";
+
+      navigator.geolocation.getCurrentPosition(position => {
+        const userLat = position.coords.latitude;
+        const userLng = position.coords.longitude;
+
+        if (userMarker) map.removeLayer(userMarker);
+
+        userMarker = L.marker([userLat, userLng], {
+          icon: L.divIcon({
+            html: '<div style="background:#2563eb;color:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:16px;">📍</div>',
+            className: "",
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+          })
+        }).addTo(map).bindPopup("Você está aqui").openPopup();
+
+        const nearest = gardens
+          .map(g => ({
+            ...g,
+            distanceKm: haversineKm(userLat, userLng, g.lat, g.lng)
+          }))
+          .sort((a, b) => a.distanceKm - b.distanceKm)
+          .slice(0, 3);
+
+        markersGroup.clearLayers();
+        addMarkers(nearest);
+
+        const bounds = [[userLat, userLng], ...nearest.map(g => [g.lat, g.lng])];
+        map.fitBounds(bounds, { padding: [28, 28] });
+
+        document.getElementById("listTitle").textContent = "Hortas mais próximas";
+        status.textContent = "Estas são as 3 hortas mais próximas de você:";
+        renderCards(nearest, true);
+
+      }, () => {
+        status.textContent = "Não foi possível acessar sua localização. Verifique a permissão do navegador.";
+      }, {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 60000
+      });
+    }
+
+    function searchGardens() {
+      const term = normalizeText(document.getElementById("search").value);
+
+      if (!term) {
+        showAllGardens();
+        return;
+      }
+
+      const filtered = gardens.filter(g =>
+        normalizeText(g.name).includes(term) ||
+        normalizeText(g.neighborhood).includes(term) ||
+        normalizeText(g.address).includes(term)
+      );
+
+      document.getElementById("listTitle").textContent = "Resultado da busca";
+      document.getElementById("status").textContent = `${filtered.length} horta(s) encontrada(s).`;
+      addMarkers(filtered);
+      renderCards(filtered);
+    }
+
+    initMap();
+    loadGardens();
+  </script>
 </body>
 </html>
